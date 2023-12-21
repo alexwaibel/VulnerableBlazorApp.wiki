@@ -1,8 +1,8 @@
 # Introduction
 Access control is how an application restricts who or what can view resources and perform actions. Web applications rely on authentication to verify the user's identity and session management to continue to verify subsequent requests were issued by that same user, access control is just the piece that determines if that user is allowed to view the resource or perform the action.
 
-Access controls are complex to implement and their implementation often involves technical challenges, as well as business logic. There are a few different types of access control:
+Access controls are complex to implement and their implementation often involves technical challenges, as well as business logic. Access control vulnerabilities can be classified as either vertical or horizontal privilege escalations.
 
-- Vertical access controls
-- Horizontal access controls
-- Context-dependent access controls
+Vertical privilege escalation is when users gain access to functionality that is not usually permitted for their account. For instance, a regular forum user access moderator functionality. This typically occurs because the application doesn't enforce protection on a sensitive resource. For instance a regular user may be able to navigate to a `/admin` page which doesn't check that the user is actually an admin. It's not enough to rely on hiding these endpoints, as they may leak in the code of your application or be guessed through brute forcing.
+
+Horizontal privilege escalation is when a user is able to access the data belonging to other users. For instance if a user of a forum is able to view other user's direct messages. One common horizontal privilege escalation vulnerability is insecure direct object reference (IDOR), which occurs when a user controlled value is used directly to access resources. One such example would be if an endpoint had a `/user/manage?id=1` endpoint for managing a user account and allowed the user to navigate to `/user/manage?id=2` to manage another user's account. Such a vulnerability could also lead to a vertical privilege escalation if a more privileged user's data is accessed.
