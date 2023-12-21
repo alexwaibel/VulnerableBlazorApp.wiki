@@ -1,0 +1,1 @@
+Welcome to the VulnerableBlazorApp wiki! This wiki serves as a write-up of the various vulnerabilities within this application. The topics are widely applicable to all webapps, but examples focus on .NET.
